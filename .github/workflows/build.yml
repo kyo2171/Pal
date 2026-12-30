@@ -74,7 +74,13 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             ENABLE_BITCODE=NO \
             build 2>&1 | tee build.log
-
+      - name: 注入游戏数据
+        run: |
+          APP_PATH=$(find sdlpal/ios/SDLPal/build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          echo "APP_PATH=$APP_PATH"
+          cp -r gamedata/* "$APP_PATH/" || true
+          cp -r mp3 "$APP_PATH/" || true
+          cp gamedata/sdlpal.cfg "$APP_PATH/" || true
       - name: 打包成 ipa
         run: |
           APP_PATH=$(find sdlpal/ios/SDLPal/build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
