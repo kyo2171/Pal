@@ -27,7 +27,8 @@ jobs:
           path: sdlpal
           submodules: recursive
           fetch-depth: 1
-
+      - name: 检出数据仓库
+        uses: actions/checkout@v4
       - name: 打金手指补丁
         run: |
           python3 patcher/apply_cheats.py sdlpal
@@ -76,11 +77,13 @@ jobs:
             build 2>&1 | tee build.log
       - name: 注入游戏数据
         run: |
+          pwd
+          ls -la
           APP_PATH=$(find sdlpal/ios/SDLPal/build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
           echo "APP_PATH=$APP_PATH"
-          cp -r gamedata/* "$APP_PATH/" || true
-          cp -r mp3 "$APP_PATH/" || true
-          cp gamedata/sdlpal.cfg "$APP_PATH/" || true
+          cp -rv gamedata/* "$APP_PATH/"
+          cp -rv mp3 "$APP_PATH/"
+          cp -rv gamedata/sdlpal.cfg "$APP_PATH/"
       - name: 打包成 ipa
         run: |
           APP_PATH=$(find sdlpal/ios/SDLPal/build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
