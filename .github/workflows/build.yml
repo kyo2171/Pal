@@ -32,16 +32,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: data
-
-      - name: 打金手指补丁
-        run: |
-          python3 patcher/apply_cheats.py sdlpal
-          echo "---- 验证补丁 ----"
-          grep -n "CHEAT_WORD_BASE" sdlpal/ui.h | head -3
-          grep -n "PAL_CheatMenu" sdlpal/uigame.c | head -3
-          grep -n "g_fCheatWalkThrough" sdlpal/map.c | head -3
-          grep -n "g_fCheatNoEncounter" sdlpal/battle.c | head -3
-
+     
       - name: 打触屏补丁
         run: |
           python3 patcher/apply_touch_new.py sdlpal
