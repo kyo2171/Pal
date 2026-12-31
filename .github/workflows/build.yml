@@ -25,6 +25,7 @@ jobs:
         with:
           repository: sdlpal/sdlpal
           path: sdlpal
+          ref: v3.0.2025.0616
           submodules: recursive
           fetch-depth: 1
 
