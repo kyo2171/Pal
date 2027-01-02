@@ -332,6 +332,12 @@ PAL_JS_MakeCircle(
 
 VOID
 PAL_JS_DrawOverlay(
+   VOID
+)
+{
+   SDL_Rect dst;
+   int      i;
+
    if (!g_fJSLayoutReady)
    {
       int w = 1280, h = 800;
